@@ -1,0 +1,103 @@
+import type { SkillCategory } from '@/types/portfolio';
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    key: 'LANGUAGES',
+    label: 'Languages',
+    summary: 'Strongly typed and server-side languages across web, API, and database layers.',
+    items: [
+      { name: 'TypeScript', role: 'End-to-End Type Safety' },
+      { name: 'JavaScript', role: 'Modern ES2023+' },
+      { name: 'PHP', role: 'PHP 8.3 Production Backends' },
+      { name: 'SQL', role: 'Relational Queries & Tuning' },
+      { name: 'C#', role: '.NET Application Logic' },
+      { name: 'HTML5 & CSS3', role: 'Semantic & Responsive UI' },
+    ],
+  },
+  {
+    key: 'FRONTEND_MOBILE',
+    label: 'Frontend & Mobile',
+    summary: 'Responsive web applications and cross-platform mobile companions built for speed.',
+    items: [
+      { name: 'Next.js & React', role: 'Enterprise Web Apps' },
+      { name: 'React Native & Expo', role: 'Cross-Platform Mobile' },
+      { name: 'Flutter', role: 'Cross-Platform Mobile UI' },
+      { name: 'TanStack Query', role: 'Real-Time Cache Sync' },
+      { name: 'React Hook Form & Zod', role: 'Schema-Validated Forms' },
+      { name: 'Livewire & Tailwind CSS', role: 'Reactive Full-Stack UI' },
+    ],
+  },
+  {
+    key: 'BACKEND_APIS',
+    label: 'Backend, APIs & Queues',
+    summary: 'Modular APIs, WebSocket gateways, and asynchronous background job pipelines.',
+    items: [
+      { name: 'NestJS', role: 'Modular Enterprise APIs' },
+      { name: 'Node.js & Express.js', role: 'REST Services & Middleware' },
+      { name: 'Laravel', role: 'Laravel 11 & Filament Platforms' },
+      { name: 'Fastify', role: 'High-Throughput REST APIs' },
+      { name: 'Socket.IO', role: 'Authenticated WebSockets' },
+      { name: 'BullMQ', role: 'Batch Queues & Retention Jobs' },
+    ],
+  },
+  {
+    key: 'DATA_REALTIME',
+    label: 'Databases & Caching',
+    summary: 'Schema design, cursor pagination, ORM modeling, and distributed Pub/Sub caching.',
+    items: [
+      { name: 'PostgreSQL', role: 'Relational Modeling & Indexing' },
+      { name: 'Prisma', role: 'Type-Safe Schema & Queries' },
+      { name: 'Redis', role: 'Pub/Sub & Distributed Cache' },
+      { name: 'MySQL', role: 'Production RDBMS Platforms' },
+      { name: 'MongoDB', role: 'Document Store Systems' },
+      { name: 'SQLite & MSSQL', role: 'Offline Mobile & Enterprise DB' },
+    ],
+  },
+  {
+    key: 'SECURITY_TESTING',
+    label: 'Security & Testing',
+    summary: 'Fine-grained authorization, threat mitigation, and automated unit/integration suites.',
+    items: [
+      { name: 'Group RBAC (100+ Perms)', role: 'Grants, Overrides & Isolation' },
+      { name: 'JWT & httpOnly Sessions', role: 'Hardened Token & Cookie Auth' },
+      { name: 'TOTP MFA & CSRF', role: 'Multi-Factor & Request Guarding' },
+      { name: 'ClamAV TCP Scanning', role: '60s Circuit Breaker Uploads' },
+      { name: 'Vitest & Jest', role: 'Unit & Integration Suites' },
+      { name: 'Security Auditing', role: 'Route & Authorization Audits' },
+    ],
+  },
+  {
+    key: 'DEVOPS_TOOLS',
+    label: 'Build, DevOps & Tools',
+    summary: 'Automated CI/CD releases, containerized local environments, and cloud object storage.',
+    items: [
+      { name: 'Git & GitHub Actions', role: 'Atomic Deploys & Rollback' },
+      { name: 'Jenkins CI/CD', role: 'Automated Build Pipelines' },
+      { name: 'EAS Build (iOS/Android)', role: 'Dev, Preview & Prod Profiles' },
+      { name: 'Docker', role: 'Containerized Environments' },
+      { name: 'S3 Object Storage', role: 'Compressed Media & Archives' },
+      { name: 'Postman & PayHere IPG', role: 'API Testing & Live Payments' },
+    ],
+  },
+];
+
+export const MARQUEE_TECHNOLOGIES: string[] = [
+  'TypeScript',
+  'Next.js',
+  'NestJS',
+  'PostgreSQL',
+  'Prisma',
+  'Redis',
+  'Socket.IO',
+  'BullMQ',
+  'React Native',
+  'Expo',
+  'Flutter',
+  'Laravel 11',
+  'Livewire 3',
+  'MySQL',
+  'Docker',
+  'GitHub Actions',
+  'Jenkins CI/CD',
+  'Vitest & Jest',
+];

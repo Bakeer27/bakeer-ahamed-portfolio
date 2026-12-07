@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Bakeer Ahamed — Full-Stack Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Bakeer Ahamed — Full-Stack Software Engineer in Colombo, Sri Lanka specializing in Next.js, NestJS, TypeScript, PostgreSQL, Laravel, and React Native (Expo)."
+    />
+    <meta name="author" content="Bakeer Ahamed" />
+    <meta
+      property="og:title"
+      content="Bakeer Ahamed — Full-Stack Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Building resilient web and mobile systems with TypeScript, Next.js, NestJS, PostgreSQL, Redis, Laravel, and React Native."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#d9480f" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ba-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || ((!saved || saved === 'system') && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+          var rawVars = localStorage.getItem('ba-custom-theme-vars-v2');
+          if (rawVars) {
+            var cached = JSON.parse(rawVars);
+            var vars = isDark ? cached.dark : cached.light;
+            if (vars) {
+              var root = document.documentElement;
+              for (var k in vars) {
+                if (Object.prototype.hasOwnProperty.call(vars, k)) {
+                  root.style.setProperty(k, vars[k]);
+                }
+              }
+            }
+            if (cached.accent) {
+              var meta = document.querySelector('meta[name="theme-color"]');
+              if (meta) meta.setAttribute('content', cached.accent);
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--t-bg)] text-[var(--t-text)] antialiased transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

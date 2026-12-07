@@ -1,0 +1,188 @@
+import cvmsPreview from '@/assets/projects/cvms-icscertify.png';
+import lewayPreview from '@/assets/projects/leway.png';
+import pinkVelvetPreview from '@/assets/projects/pink-velvet.png';
+import rahaTransfersPreview from '@/assets/projects/raha-transfers.png';
+import type { ProjectItem } from '@/types/portfolio';
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'port-city-bpo-platform',
+    index: '01',
+    title: 'Port City BPO Platform',
+    group: 'FULLSTACK',
+    category: 'Enterprise Web & Mobile • Production',
+    badge: '100+ Users',
+    description:
+      'Enterprise TypeScript operations platform and React Native (Expo) monitoring companion engineered with granular RBAC, real-time cache sync, and queued audit archiving.',
+    highlights: [
+      'Group-based RBAC resolver (100+ permissions across 32 backend controllers & 17 frontend modules) with per-user overrides and partner isolation',
+      'Socket.IO WebSocket gateway with cookie auth and Redis Pub/Sub cross-instance broadcasting wired to TanStack Query invalidation',
+      'BullMQ batch audit buffer with checksummed .ndjson.gz retention archives and ClamAV + Sharp + S3 100 MB media pipeline',
+      'Expo React Native companion with local SQLite, SecureStore tokens, background tasks, deduplicated alerts, and Vitest/Jest suites',
+    ],
+    technologies: [
+      'Next.js',
+      'NestJS',
+      'TypeScript',
+      'PostgreSQL',
+      'Prisma',
+      'Redis',
+      'Socket.IO',
+      'BullMQ',
+      'React Native (Expo)',
+    ],
+    urlNote: 'Enterprise Production • Port City BPO',
+    iconKind: 'layers',
+  },
+  {
+    id: 'cvms-icscertify',
+    index: '02',
+    title: 'CVMS — ICS Certify',
+    group: 'FULLSTACK',
+    category: 'Certificate Verification Platform • Live',
+    badge: 'Live Portal',
+    description:
+      'Enterprise certificate verification and management platform owned end-to-end from schema architecture to production, replacing manual issuance and email checks.',
+    highlights: [
+      'Sole engineer delivering self-service issuance, automated PDF invoicing, job order tracking, and public instant verification',
+      'Led a full security audit across ~168 routes and patched a critical authorization gap prior to production launch',
+      'Deployed with Laravel 11, PHP 8.3, Livewire 3, MySQL, and automated GitHub Actions pipelines',
+    ],
+    technologies: ['Laravel 11', 'PHP 8.3', 'Livewire 3', 'MySQL', 'Tailwind CSS', 'RBAC'],
+    liveUrl: 'https://new.icscertify.com/verify',
+    liveLabel: 'Verify Portal',
+    iconKind: 'shield',
+    thumbnailSrc: cvmsPreview,
+    thumbnailAlt: 'CVMS ICS Certify verification portal live page preview',
+  },
+  {
+    id: 'pink-velvet',
+    index: '03',
+    title: 'Pink Velvet',
+    group: 'WEB',
+    category: 'Full-Stack E-Commerce • Live',
+    badge: 'PayHere Live',
+    description:
+      'Production e-commerce storefront and Filament operations dashboard with live PayHere IPG payment gateway integration.',
+    highlights: [
+      'Independently scoped, built, and shipped from requirements to production launch',
+      'Integrated live PayHere IPG checkout alongside Filament admin inventory and order workflows',
+      'Built on Laravel 11, Livewire 3, MySQL, and responsive Tailwind CSS UI',
+    ],
+    technologies: ['Laravel 11', 'Livewire 3', 'Filament', 'PayHere IPG', 'MySQL'],
+    liveUrl: 'https://pinkvelvet.lk',
+    liveLabel: 'Live Site',
+    iconKind: 'shopping',
+    thumbnailSrc: pinkVelvetPreview,
+    thumbnailAlt: 'Pink Velvet live website preview',
+  },
+  {
+    id: 'leway-swiss-travel',
+    index: '04',
+    title: 'LEWAY',
+    group: 'WEB',
+    category: 'Swiss Luxury Travel • International',
+    badge: 'Switzerland',
+    description:
+      'Multi-destination Swiss luxury travel platform built for an international clientele with multi-currency pricing and multilingual routing.',
+    highlights: [
+      'Delivered complete multi-language and multi-currency architecture for a Swiss hospitality client',
+      'Implemented destination catalogues, tailor-made trip inquiry flows, and rich editorial media',
+    ],
+    technologies: ['Multi-Language', 'Multi-Currency', 'Full-Stack Web', 'Editorial UI'],
+    liveUrl: 'https://leway.ch/en/',
+    liveLabel: 'Visit Site',
+    iconKind: 'compass',
+    thumbnailSrc: lewayPreview,
+    thumbnailAlt: 'LEWAY Swiss luxury travel live website preview',
+  },
+  {
+    id: 'volt-and-circuit',
+    index: '05',
+    title: 'Volt & Circuit',
+    group: 'FULLSTACK',
+    category: 'E-Commerce Architecture • Assessment',
+    badge: 'MERN + TS',
+    description:
+      'Full-stack TypeScript e-commerce platform built for Port City BPO technical assessment with product catalog, cart/checkout, and hardened JWT authentication.',
+    highlights: [
+      'Implemented product catalog, cart/checkout flows, and strict TypeScript API validation',
+      'Hardened Express.js backend with Helmet security middleware and JWT auth using httpOnly-cookie refresh tokens',
+    ],
+    technologies: ['MongoDB', 'Express.js', 'React', 'Node.js', 'TypeScript', 'JWT'],
+    urlNote: 'Technical Assessment • Port City BPO',
+    iconKind: 'terminal',
+  },
+  {
+    id: 'offline-pos-inventory',
+    index: '06',
+    title: 'Offline POS & Inventory',
+    group: 'FULLSTACK',
+    category: 'Retail POS System • Freelance',
+    badge: 'Freelance',
+    description:
+      'Complete offline point-of-sale and inventory management system for a retail shop featuring barcode search, live calculations, and one-click backup/restore.',
+    highlights: [
+      'Product, category, and stock management with fast barcode-search POS and live discount/change calculation',
+      'Auto-numbered invoicing, date-range profit reporting with CSV export, and one-click database backup/restore',
+    ],
+    technologies: ['PHP', 'MySQL', 'XAMPP', 'Barcode POS', 'CSV Export'],
+    urlNote: 'Independent Freelance Production',
+    iconKind: 'terminal',
+  },
+  {
+    id: 'meetpoint-flight-tracker',
+    index: '07',
+    title: 'MeetPoint',
+    group: 'MOBILE',
+    category: 'Flight-Tracking App • In Development',
+    badge: 'Flutter + Fastify',
+    description:
+      'Cross-platform flight-tracking companion mobile app powered by a TypeScript Fastify REST API with live flight map and multi-airport support.',
+    highlights: [
+      'Building the Flutter cross-platform mobile client alongside a Node.js TypeScript Fastify REST API',
+      'Includes live flight map visualization, SQLite local data handling, and multi-airport support',
+    ],
+    technologies: ['Flutter', 'Node.js', 'TypeScript', 'Fastify', 'SQLite'],
+    urlNote: 'In Active Development',
+    iconKind: 'plane',
+  },
+  {
+    id: 'raha-transfers',
+    index: '08',
+    title: 'Raha Transfers',
+    group: 'WEB',
+    category: 'Transfer Booking Platform • Live',
+    badge: 'Live Site',
+    description:
+      'Airport and private transfer booking platform engineered with streamlined trip selection and WhatsApp-integrated lead capture.',
+    highlights: [
+      'Designed and shipped full booking flow tailored for rapid mobile conversion',
+      'Integrated direct WhatsApp lead capture for instant dispatch coordination',
+    ],
+    technologies: ['Full-Stack Web', 'Booking Flow', 'WhatsApp Integration', 'Responsive UI'],
+    liveUrl: 'https://rahatransfers.com',
+    liveLabel: 'Live Site',
+    iconKind: 'globe',
+    thumbnailSrc: rahaTransfersPreview,
+    thumbnailAlt: 'Raha Transfers live booking website preview',
+  },
+  {
+    id: 'my-bus-qr',
+    index: '09',
+    title: 'MY-BUS',
+    group: 'FULLSTACK',
+    category: 'QR Bus Pass & Booking • Open Source',
+    badge: 'GitHub',
+    description:
+      'QR-based bus pass and ticket booking system with PayPal IPG checkout, passenger pass generation, and route management.',
+    highlights: [
+      'Built end-to-end QR code bus pass generation and verification workflows',
+      'Integrated PayPal IPG payment processing over PHP & MySQL',
+    ],
+    technologies: ['PHP', 'MySQL', 'QR Systems', 'PayPal IPG'],
+    liveUrl: 'https://github.com/Bakeer27/MY-BUS',
+    liveLabel: 'GitHub Repo',
+    iconKind: 'bus',
+  },
+];
