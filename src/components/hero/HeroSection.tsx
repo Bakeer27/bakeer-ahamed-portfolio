@@ -4,6 +4,7 @@ import heroPortrait from '@/assets/hero-portrait.png';
 import { GrainOverlay } from '@/components/animations/GrainOverlay';
 import { MagneticButton } from '@/components/animations/MagneticButton';
 import { ParticleField } from '@/components/animations/ParticleField';
+import { SwarmTriggerIcon } from '@/components/swarm/SwarmIcons';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { NAV_ITEMS, SITE_CONFIG } from '@/data/site';
 import { scrollToSection } from '@/hooks/useLenis';
@@ -14,6 +15,8 @@ import { gsap } from '@/lib/gsap';
 interface HeroSectionProps {
   activeSection: string;
   theme: ThemeMode;
+  swarmActive: boolean;
+  onToggleSwarm: () => void;
   onToggleTheme: () => void;
   onOpenDrawer: () => void;
 }
@@ -21,6 +24,8 @@ interface HeroSectionProps {
 export function HeroSection({
   activeSection,
   theme,
+  swarmActive,
+  onToggleSwarm,
   onToggleTheme,
   onOpenDrawer,
 }: HeroSectionProps) {
@@ -94,19 +99,14 @@ export function HeroSection({
           rightCardRef.current,
           {
             opacity: 0,
-            x: isDesktop ? 48 : 0,
-            y: isDesktop ? 0 : 24,
-            rotateY: isDesktop ? -8 : 0,
-            rotateX: isDesktop ? 2 : 5,
-            transformPerspective: 1400,
+            x: isDesktop ? 36 : 0,
+            y: isDesktop ? 0 : 20,
           },
           {
             opacity: 1,
             x: 0,
             y: 0,
-            rotateY: 0,
-            rotateX: 0,
-            duration: 0.95,
+            duration: 0.9,
             ease: 'power3.out',
           },
           0.18
@@ -127,20 +127,17 @@ export function HeroSection({
           portraitRef.current,
           {
             opacity: 0,
-            scale: 0.92,
-            y: 34,
-            rotateX: 5,
-            transformPerspective: 1400,
+            scale: 0.94,
+            y: 28,
           },
           {
             opacity: 1,
             scale: 1,
             y: 0,
-            rotateX: 0,
-            duration: 1.05,
+            duration: 0.95,
             ease: 'power3.out',
           },
-          0.2
+          0.12
         );
 
       // Scrubbed 3D depth parallax as the user scrolls past the hero
@@ -405,6 +402,21 @@ export function HeroSection({
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--t-accent-bright)]" />
               Available
             </span>
+            <button
+              type="button"
+              onClick={onToggleSwarm}
+              data-swarm-ignore="true"
+              title="Swarm Rebuild (Alt+Shift+S)"
+              aria-label={swarmActive ? 'Exit Swarm Rebuild' : 'Start Swarm Rebuild'}
+              aria-pressed={swarmActive}
+              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all active:scale-95 ${
+                swarmActive
+                  ? 'border-white bg-white text-[#141414] shadow-lg'
+                  : 'border-white/25 bg-white/10 text-[var(--t-on-accent)] backdrop-blur-sm hover:border-white hover:bg-white/20'
+              }`}
+            >
+              <SwarmTriggerIcon className="h-4 w-4" />
+            </button>
             <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="ember" />
             <button
               type="button"
@@ -487,7 +499,7 @@ export function HeroSection({
         </div>
 
         {/* CENTER OVERLAPPING EDITORIAL PORTRAIT (Behind white panel on mobile, in front on desktop) */}
-        <div className="pointer-events-none relative z-10 -mb-6 flex w-full justify-center sm:-mb-10 md:-mb-12 lg:z-20 lg:absolute lg:inset-x-0 lg:-bottom-6 lg:mb-0 lg:h-[86%] lg:items-end xl:h-[90%] 2xl:h-[93%]">
+        <div className="pointer-events-none relative z-10 -mb-6 flex w-full justify-center sm:-mb-10 md:-mb-12 lg:z-30 lg:absolute lg:inset-x-0 lg:-bottom-6 lg:mb-0 lg:h-[86%] lg:items-end xl:h-[90%] 2xl:h-[93%]">
           <div
             ref={portraitRef}
             className="pointer-events-none relative flex w-[82%] max-w-[340px] items-end justify-center will-change-transform sm:w-[68%] sm:max-w-[440px] md:w-[60%] md:max-w-[500px] lg:h-full lg:w-auto lg:max-w-none"
@@ -512,7 +524,7 @@ export function HeroSection({
                   onError={() => setImgError(true)}
                   className="relative z-10 block h-auto w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(24,6,2,0.34)] lg:h-full lg:w-auto lg:max-w-none"
                   loading="eager"
-                  decoding="async"
+                  decoding="sync"
                 />
               ) : (
                 <div className="relative z-10 flex h-[380px] w-[280px] flex-col items-center justify-end rounded-t-full bg-[var(--t-dark)] p-8 text-[var(--t-on-dark)] shadow-2xl lg:h-[78%] lg:w-[340px]">
@@ -531,7 +543,7 @@ export function HeroSection({
         {/* RIGHT INSET WHITE / DARK EDITORIAL PANEL */}
         <div
           ref={rightCardRef}
-          className="relative z-20 mx-3.5 mb-4 flex flex-col justify-between rounded-[22px] border border-[var(--t-border)] bg-[var(--t-surface)] px-5 pt-7 pb-6 text-[var(--t-text)] shadow-[0_28px_80px_-20px_rgba(30,8,2,0.45)] transition-colors duration-300 will-change-transform sm:mx-8 sm:mb-8 sm:px-9 sm:pt-10 sm:pb-10 md:mx-10 md:pt-12 lg:z-10 lg:absolute lg:top-4 lg:right-4 lg:bottom-4 lg:m-0 lg:w-[50%] lg:rounded-[26px] lg:px-10 lg:py-9 xl:w-[49%] xl:px-12 xl:py-10"
+          className="relative z-20 mx-3.5 mb-4 flex flex-col justify-between rounded-[22px] border border-[var(--t-border)] bg-[var(--t-surface)] px-5 pt-7 pb-6 text-[var(--t-text)] shadow-[0_28px_80px_-20px_rgba(30,8,2,0.45)] transition-colors duration-300 will-change-transform sm:mx-8 sm:mb-8 sm:px-9 sm:pt-10 sm:pb-10 md:mx-10 md:pt-12 lg:z-10 lg:isolate lg:absolute lg:top-4 lg:right-4 lg:bottom-4 lg:m-0 lg:w-[50%] lg:rounded-[26px] lg:px-10 lg:py-9 xl:w-[49%] xl:px-12 xl:py-10"
         >
           {/* Minimal Navigation (Desktop) */}
           <div className="hidden items-center justify-end gap-5 lg:flex xl:gap-7">
@@ -559,6 +571,21 @@ export function HeroSection({
             </nav>
 
             <div className="hero-nav-item flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onToggleSwarm}
+                data-swarm-ignore="true"
+                title="Swarm Rebuild (Alt+Shift+S)"
+                aria-label={swarmActive ? 'Exit Swarm Rebuild' : 'Start Swarm Rebuild'}
+                aria-pressed={swarmActive}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all active:scale-95 ${
+                  swarmActive
+                    ? 'border-[var(--t-accent)] bg-[var(--t-accent-solid)] text-[var(--t-on-accent)] shadow-md'
+                    : 'border-[var(--t-border)] bg-[var(--t-bg-soft)] text-[var(--t-text)] hover:border-[var(--t-accent-solid)] hover:text-[var(--t-accent)]'
+                }`}
+              >
+                <SwarmTriggerIcon className="h-4 w-4" />
+              </button>
               <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="surface" />
               <button
                 type="button"

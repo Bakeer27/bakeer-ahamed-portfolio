@@ -8,6 +8,7 @@ import { StickyNav } from '@/components/navigation/StickyNav';
 import { ProjectsSection } from '@/components/projects/ProjectsSection';
 import { ServicesSection } from '@/components/services/ServicesSection';
 import { SkillsSection } from '@/components/skills/SkillsSection';
+import { SwarmRebuildOverlay } from '@/components/swarm/SwarmRebuildOverlay';
 import { ScrollToTop } from '@/components/ui/ScrollToTop';
 import { ThemeCustomizer } from '@/components/ui/ThemeCustomizer';
 import { useLenis } from '@/hooks/useLenis';
@@ -25,6 +26,18 @@ export function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [showStickyNav, setShowStickyNav] = useState(false);
+  const [swarmActive, setSwarmActive] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        setSwarmActive((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -75,6 +88,8 @@ export function App() {
         layout={config.navLayout}
         activeSection={activeSection}
         theme={theme}
+        swarmActive={swarmActive}
+        onToggleSwarm={() => setSwarmActive((prev) => !prev)}
         onToggleTheme={toggleTheme}
         onOpenDrawer={() => setDrawerOpen(true)}
       />
@@ -91,6 +106,8 @@ export function App() {
         <HeroSection
           activeSection={activeSection}
           theme={theme}
+          swarmActive={swarmActive}
+          onToggleSwarm={() => setSwarmActive((prev) => !prev)}
           onToggleTheme={toggleTheme}
           onOpenDrawer={() => setDrawerOpen(true)}
         />
@@ -114,6 +131,8 @@ export function App() {
         onApplyPreset={applyPreset}
         onReset={resetTheme}
       />
+
+      <SwarmRebuildOverlay active={swarmActive} onExit={() => setSwarmActive(false)} />
     </div>
   );
 }

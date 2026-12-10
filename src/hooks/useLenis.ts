@@ -56,3 +56,12 @@ export function scrollToSection(sectionId: string) {
   }
   target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 }
+
+export function setLenisPaused(paused: boolean) {
+  if (!activeLenis) return;
+  if (paused) {
+    activeLenis.stop();
+  } else {
+    activeLenis.start();
+  }
+}

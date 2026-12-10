@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
+import { setLenisPaused } from '@/hooks/useLenis';
 import type { ProjectItem } from '@/types/portfolio';
 
 interface ProjectDetailModalProps {
@@ -11,11 +12,33 @@ interface ProjectDetailModalProps {
 export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
   useEffect(() => {
     if (!project) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPaddingRight = body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - html.clientWidth;
+
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+    setLenisPaused(true);
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.paddingRight = prevBodyPaddingRight;
+      setLenisPaused(false);
+    };
   }, [project, onClose]);
 
   return (
@@ -26,7 +49,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#140a05]/80 p-4 backdrop-blur-sm sm:p-6"
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden overscroll-none bg-[#140a05]/80 p-4 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={`${project.title} details`}
@@ -38,9 +62,9 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[26px] border border-[var(--t-border)] bg-[var(--t-bg)] text-[var(--t-text)] shadow-2xl"
+            className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-[26px] border border-[var(--t-border)] bg-[var(--t-bg)] text-[var(--t-text)] shadow-2xl"
           >
-            <div className="hero-ember-gradient flex items-center justify-between px-6 py-4 text-[var(--t-on-accent)]">
+            <div className="hero-ember-gradient flex shrink-0 items-center justify-between px-6 py-4 text-[var(--t-on-accent)]">
               <div className="flex items-center gap-3">
                 <span className="font-mono text-xs font-semibold text-[var(--t-accent-bright)]">
                   PROJECT {project.index}
@@ -60,7 +84,10 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </button>
             </div>
 
-            <div className="p-6 sm:p-8">
+            <div
+              data-lenis-prevent
+              className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain p-6 sm:p-8"
+            >
               {project.thumbnailSrc && (
                 <div className="mb-6 overflow-hidden rounded-2xl border border-[var(--t-border)] bg-[var(--t-surface)]">
                   <img

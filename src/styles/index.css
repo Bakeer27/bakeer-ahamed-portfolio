@@ -170,3 +170,44 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--t-accent-solid);
 }
+
+/* Hide scrollbars while preserving smooth scroll inside modal/card regions */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Swarm Rebuild canvas & progressive element reveal */
+html.swarm-rebuild-active body {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--t-text) 11%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+html.swarm-rebuild-active[data-swarm-hero-bg="hidden"] main,
+html.swarm-rebuild-active[data-swarm-hero-bg="hidden"] footer {
+  opacity: 0 !important;
+  transition: opacity 260ms ease-out;
+}
+
+html.swarm-rebuild-active[data-swarm-hero-bg="built"] main,
+html.swarm-rebuild-active[data-swarm-hero-bg="built"] footer {
+  opacity: 1;
+  transition: opacity 420ms ease-out;
+}
+
+html.swarm-rebuild-active [data-swarm-state="pending"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.swarm-rebuild-active [data-swarm-state="built"] {
+  opacity: 1 !important;
+  transition: opacity 140ms ease-out;
+}

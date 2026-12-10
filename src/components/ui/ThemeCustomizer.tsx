@@ -245,7 +245,7 @@ export function ThemeCustomizer({
         </div>
       </div>
 
-      {/* Floating "Make it yours" Panel */}
+      {/* Floating "Customize View" Panel */}
       <AnimatePresence>
         {open && (
           <>
@@ -266,13 +266,13 @@ export function ThemeCustomizer({
               transition={{ type: 'spring', stiffness: 380, damping: 32 }}
               role="dialog"
               aria-modal="true"
-              aria-label="Make it yours — Palette, theme and layout"
+              aria-label="Customize View — Palette, theme and layout"
               className="fixed inset-x-3 top-1/2 z-50 mx-auto flex max-h-[86vh] w-auto max-w-[360px] -translate-y-1/2 flex-col overflow-hidden rounded-[24px] border border-stone-200/90 bg-[#FAF8F5] text-stone-900 shadow-[0_28px_80px_-16px_rgba(20,10,5,0.32)] dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 sm:inset-x-auto sm:right-14 sm:max-h-[calc(100vh-2rem)] sm:w-[356px]"
             >
               {/* Header */}
               <div className="flex items-start justify-between px-5 pt-4 pb-3">
                 <div>
-                  <h2 className="text-[15px] font-semibold tracking-tight">Make it yours</h2>
+                  <h2 className="text-[15px] font-semibold tracking-tight">Customize View</h2>
                   <p className="text-xs text-stone-500 dark:text-zinc-400">
                     Palette, theme and layout
                   </p>

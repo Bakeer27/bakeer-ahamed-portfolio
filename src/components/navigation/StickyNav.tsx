@@ -1,4 +1,5 @@
 import { ArrowUpRight, Menu } from 'lucide-react';
+import { SwarmTriggerIcon } from '@/components/swarm/SwarmIcons';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { NAV_ITEMS, SITE_CONFIG } from '@/data/site';
 import { scrollToSection } from '@/hooks/useLenis';
@@ -10,8 +11,40 @@ interface StickyNavProps {
   layout: NavLayoutMode;
   activeSection: string;
   theme: ThemeMode;
+  swarmActive: boolean;
+  onToggleSwarm: () => void;
   onToggleTheme: () => void;
   onOpenDrawer: () => void;
+}
+
+function StickySwarmButton({
+  active,
+  onClick,
+  compact = false,
+}: {
+  active: boolean;
+  onClick: () => void;
+  compact?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      data-swarm-ignore="true"
+      title="Swarm Rebuild (Alt+Shift+S)"
+      aria-label={active ? 'Exit Swarm Rebuild' : 'Start Swarm Rebuild'}
+      aria-pressed={active}
+      className={`inline-flex items-center justify-center rounded-full border transition-all active:scale-95 ${
+        compact ? 'h-9 w-9' : 'h-10 w-10'
+      } ${
+        active
+          ? 'border-[var(--t-accent)] bg-[var(--t-accent-solid)] text-[var(--t-on-accent)]'
+          : 'border-[var(--t-border)] bg-[var(--t-surface)] text-[var(--t-text)] hover:border-[var(--t-accent)] hover:text-[var(--t-accent)]'
+      }`}
+    >
+      <SwarmTriggerIcon className={compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
+    </button>
+  );
 }
 
 export function StickyNav({
@@ -19,6 +52,8 @@ export function StickyNav({
   layout,
   activeSection,
   theme,
+  swarmActive,
+  onToggleSwarm,
   onToggleTheme,
   onOpenDrawer,
 }: StickyNavProps) {
@@ -72,6 +107,7 @@ export function StickyNav({
           </nav>
 
           <div className="flex items-center gap-1.5">
+            <StickySwarmButton active={swarmActive} onClick={onToggleSwarm} compact />
             <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="surface" />
             <button
               type="button"
@@ -151,6 +187,7 @@ export function StickyNav({
 
             <span className="h-px w-6 bg-[var(--t-border)]" />
 
+            <StickySwarmButton active={swarmActive} onClick={onToggleSwarm} />
             <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="surface" />
             <button
               type="button"
@@ -181,6 +218,7 @@ export function StickyNav({
               {SITE_CONFIG.brandMark}
             </button>
             <div className="flex items-center gap-2">
+              <StickySwarmButton active={swarmActive} onClick={onToggleSwarm} />
               <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="surface" />
               <button
                 type="button"
@@ -245,6 +283,7 @@ export function StickyNav({
         </nav>
 
         <div className="flex items-center gap-2">
+          <StickySwarmButton active={swarmActive} onClick={onToggleSwarm} />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} variant="surface" />
           <button
             type="button"
